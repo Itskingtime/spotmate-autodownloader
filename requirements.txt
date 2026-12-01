@@ -1,0 +1,6 @@
+# Install PyTorch FIRST from the CUDA index (see README.md), then this file.
+easyocr>=1.7.1
+pyautogui>=0.9.54
+opencv-python-headless>=4.8
+numpy>=1.24
+pillow>=10.0

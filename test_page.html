@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Converter practice page</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; background: #f4f5f7; color: #1f2328; }
+  main { max-width: 1100px; margin: 0 auto; padding: 24px 24px 80px; }
+  .row { display: flex; justify-content: space-between; align-items: center;
+         background: #fff; border: 1px solid #dee0e4; border-radius: 8px;
+         padding: 22px 24px; margin-bottom: 14px; }
+  button { font: 600 16px Arial, sans-serif; border: 0; border-radius: 8px;
+           min-width: 140px; padding: 12px 20px; color: #fff; cursor: pointer; }
+  .convert { background: #16a34a; }
+  .busy { background: #9ca3af; cursor: default; }
+  .get { background: #2563eb; }
+  #overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none;
+             align-items: center; justify-content: center; }
+  #card { position: relative; background: #fff; border-radius: 12px; width: 440px;
+          padding: 36px 32px; text-align: center; }
+  #close { position: absolute; top: 10px; right: 10px; min-width: 0; padding: 2px 10px;
+           background: transparent; color: #374151; font-size: 28px; font-weight: 400; }
+  #black { background: #111; min-width: 200px; margin-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Practice files</h1>
+  <p id="count">Downloads: 0</p>
+  <div id="list"></div>
+</main>
+<div id="overlay">
+  <div id="card">
+    <button id="close" aria-label="Close">&times;</button>
+    <h2>Your file is ready</h2>
+    <p id="file"></p>
+    <button id="black">Download</button>
+  </div>
+</div>
+<script>
+  const list = document.getElementById('list');
+  const overlay = document.getElementById('overlay');
+  let current = '', downloads = 0;
+  for (let i = 1; i <= 12; i++) {
+    const name = `practice_report_${String(i).padStart(2, '0')}.txt`;
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.innerHTML = `<span>${name}</span><button class="convert">Convert</button>`;
+    const button = row.querySelector('button');
+    button.addEventListener('click', () => {
+      if (button.className === 'convert') {
+        button.className = 'busy';
+        button.textContent = 'Converting...';
+        setTimeout(() => { button.className = 'get'; button.textContent = 'Download'; },
+                   2000 + Math.random() * 5000);
+      } else if (button.className === 'get') {
+        current = name;
+        document.getElementById('file').textContent = name;
+        setTimeout(() => { overlay.style.display = 'flex'; }, 600);
+      }
+    });
+    list.appendChild(row);
+  }
+  document.getElementById('black').addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([`Practice file: ${current}\n`]));
+    link.download = current;
+    link.click();
+    document.getElementById('count').textContent = `Downloads: ${++downloads}`;
+  });
+  document.getElementById('close').addEventListener('click', () => {
+    overlay.style.display = 'none';
+  });
+</script>
+</body>
+</html>

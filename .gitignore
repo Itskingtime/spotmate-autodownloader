@@ -1,0 +1,8 @@
+# Local environment
+.venv/
+__pycache__/
+*.pyc
+
+# Screenshots capture the whole screen and logs contain local paths: never publish
+debug/
+*.log
