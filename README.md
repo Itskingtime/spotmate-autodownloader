@@ -1,4 +1,4 @@
-# OCR Screen Converter
+# Spotmate auto-downloader bot
 
 **Browser automation that works from what is on the screen.** It finds buttons by colour with
 OpenCV, confirms their text with EasyOCR, and clicks them with PyAutoGUI. No hardcoded
@@ -185,8 +185,7 @@ accuracy or behaviour on a real site.
 
 ## Use responsibly
 
-Use this only on sites that allow automated use, and only to download files you have the
-right to copy. You are responsible for following the site's terms and copyright law.
+
 
 ## License
 
